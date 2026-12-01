@@ -37,6 +37,8 @@ class GnbPhy : public LtePhyEnbD2D
     bool enableInitDebug_;
     bool resAllocateMode_;  // whether considering resource allocation mode
 
+    int ttiDivider_;   // the TTI divider for sync message, time = 1ms / ttiDivider_
+
     // ========= LtePhyEnbD2D ==========
     bool enableD2DCqiReporting_;
 

@@ -28,6 +28,8 @@ void GnbPhy::initialize(int stage)
 
         airFramePriority_ = -1; // smaller value means higher priority
 
+        ttiDivider_ = par("ttiDivider");    // default = 8
+
         binder_ = getBinder();
         // get gate ids
         upperGateIn_ = findGate("upperGateIn");
@@ -667,7 +669,7 @@ void GnbPhy::handleUpperMessage(cMessage* msg)
 
     if (!strcmp(frame->getName(), "DistToken"))
     {
-        frame->setDuration(TTI / 8);    // set duration of DistToken to 1/8 of TTI, numerology 3, which is 125us
+        frame->setDuration(TTI / ttiDivider_);    // set duration of DistToken to 1/8 of TTI, numerology 3, which is 125us
     }
     else
     {

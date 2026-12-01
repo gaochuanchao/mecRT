@@ -20,6 +20,8 @@ simple GnbPhy like LtePhy
         bool resAllocateMode = default(true);
         string nodeInfoModulePath = default("^.^.nodeInfo"); // path to the NodeInfo module
         
+        int ttiDivider = default(8);       // the divider to adjust the sync message transimission time. time=1/ttiDivider
+
         // ================================
         // ========== LtePhyBase ========== 
         // ================================
