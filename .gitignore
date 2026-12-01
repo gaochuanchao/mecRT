@@ -22,3 +22,4 @@ simulations/distributed/results2/
 simulations/distributed/runLog.txt
 simulations/distributed/errorLog.txt
 simulations/distributed/runLog/
+src/Makefile
