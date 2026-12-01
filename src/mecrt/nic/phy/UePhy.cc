@@ -1358,7 +1358,7 @@ void UePhy::sendDistPacketToRsu(inet::Packet *packet, const char * frameName, Ma
 
     LteAirFrame* frame = new LteAirFrame(frameName);
     frame->encapsulate(check_and_cast<cPacket*>(packet));
-    simtime_t signalLength = TTI / ttiDivider_;   // use numerology index 3, which has a slot duration of 125us, to send the token quickly
+    simtime_t signalLength = TTI / ttiDivider_;   // set synchronization-token transmission time according to ttiDivider_
     frame->setSchedulingPriority(airFramePriority_-1);
     frame->setDuration(signalLength);
     frame->setControlInfo(uinfo);

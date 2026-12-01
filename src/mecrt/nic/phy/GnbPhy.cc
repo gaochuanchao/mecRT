@@ -669,7 +669,7 @@ void GnbPhy::handleUpperMessage(cMessage* msg)
 
     if (!strcmp(frame->getName(), "DistToken"))
     {
-        frame->setDuration(TTI / ttiDivider_);    // set duration of DistToken to 1/8 of TTI, numerology 3, which is 125us
+        frame->setDuration(TTI / ttiDivider_);    // set synchronization-token transmission time according to ttiDivider_
     }
     else
     {
