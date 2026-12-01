@@ -114,6 +114,7 @@ class UePhy : public NRPhyUe
     bool distReady_;  // whether the UE is ready for distributed scheduling
     double scheduleInterval_;  // the scheduling interval
     string ueSortingScheme_;  // the sorting scheme for accessible RSUs, e.g., "distance", "random"
+    int ttiDivider_;   // the TTI divider for sync message, time = 1ms / ttiDivider_
 
     virtual void createTokenForApp(inet::Packet *packet);
 

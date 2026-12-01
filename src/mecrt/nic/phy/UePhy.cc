@@ -68,6 +68,7 @@ void UePhy::initialize(int stage)
             std::cout << "UePhy::initialize - stage: INITSTAGE_LOCAL - begins" << std::endl;
 
         airFramePriority_ = -1; // smaller value means higher priority
+        ttiDivider_ = par("ttiDivider");    // default = 8
 
         distReady_ = true;
         ueSortingScheme_ = par("ueSortingScheme").stringValue();
@@ -1357,7 +1358,7 @@ void UePhy::sendDistPacketToRsu(inet::Packet *packet, const char * frameName, Ma
 
     LteAirFrame* frame = new LteAirFrame(frameName);
     frame->encapsulate(check_and_cast<cPacket*>(packet));
-    simtime_t signalLength = TTI / 8;   // use numerology index 3, which has a slot duration of 125us, to send the token quickly
+    simtime_t signalLength = TTI / ttiDivider_;   // use numerology index 3, which has a slot duration of 125us, to send the token quickly
     frame->setSchedulingPriority(airFramePriority_-1);
     frame->setDuration(signalLength);
     frame->setControlInfo(uinfo);

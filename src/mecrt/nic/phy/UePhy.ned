@@ -28,6 +28,8 @@ simple UePhy like LtePhy
         int accessibleRsuLimit = default(5);  // the maximum number of accessible RSUs for each UE
         string ueSortingScheme = default("distance");  // the sorting scheme for accessible RSUs, e.g., "distance", "random", "id"
         
+        int ttiDivider = default(8);       // the divider to adjust the sync message transimission time. time=1/ttiDivider
+
         // ========================================== 
         // ========== For Channel Feedback ========== 
         // ========================================== 
