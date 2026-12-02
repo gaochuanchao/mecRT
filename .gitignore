@@ -23,3 +23,5 @@ simulations/distributed/runLog.txt
 simulations/distributed/errorLog.txt
 simulations/distributed/runLog/
 src/Makefile
+simulations/distributed/result-analysis/exp6
+
